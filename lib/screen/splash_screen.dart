@@ -34,11 +34,14 @@ class _ScreenSplashState extends State<ScreenSplash>
 
     // Listen to authentication state changes
     _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
-      if (user != null) {
-        Get.offAll(() => const ScreenMain(), transition: Transition.fadeIn);
-      } else {
-        Get.offAll(() => const ScreenSignIn(), transition: Transition.fadeIn);
-      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (user != null) {
+          Get.offAll(() => const ScreenMain(), transition: Transition.fadeIn);
+        } else {
+          Get.offAll(() => const ScreenSignIn(), transition: Transition.fadeIn);
+        }
+      });
     });
   }
 

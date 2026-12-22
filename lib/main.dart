@@ -17,6 +17,7 @@ import 'package:candle_ledger/core/services/firebase_auth_service.dart';
 import 'package:candle_ledger/core/services/notification_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -39,7 +40,9 @@ void main() async {
       options: DefaultFirebaseOptions.currentPlatform,
     );
 
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    if (!kIsWeb) {
+      FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+    }
 
     // Enable Offline Persistence
     FirebaseFirestore.instance.settings = const Settings(
@@ -66,7 +69,7 @@ void main() async {
 
   // Services
   Get.put(StorageService());
-  await Get.putAsync(() => NotificationService().init());
+  Get.put(NotificationService());
 
   // Controllers
   Get.put(AccountController());
